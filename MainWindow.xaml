@@ -1,0 +1,392 @@
+﻿<Window x:Class="IrohaBuilder.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="IROHA BUILDER"
+        Height="800"
+        Width="1200"
+        MinHeight="650"
+        MinWidth="950"
+        WindowStartupLocation="CenterScreen"
+        Background="#171922"
+        Foreground="White">
+
+    <Window.Resources>
+
+        <SolidColorBrush x:Key="BackgroundBrush"
+                         Color="#171922"/>
+        <SolidColorBrush x:Key="PanelBrush"
+                         Color="#222632"/>
+        <SolidColorBrush x:Key="CardBrush"
+                         Color="#2D3341"/>
+        <SolidColorBrush x:Key="AccentBrush"
+                         Color="#A78BFA"/>
+
+        <Style x:Key="WorkflowButton"
+               TargetType="Button">
+
+            <Setter Property="Background"
+                    Value="#2D3341"/>
+            <Setter Property="Foreground"
+                    Value="White"/>
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+            <Setter Property="Padding"
+                    Value="16"/>
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Stretch"/>
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+            <Setter Property="Margin"
+                    Value="0,0,0,12"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="12"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+                                <Setter TargetName="Border"
+                                        Property="Background"
+                                        Value="#3A4051"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+                                <Setter TargetName="Border"
+                                        Property="Background"
+                                        Value="#49415F"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+        <Grid Margin="30">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="25"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- HEADER -->
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal">
+
+                    <TextBlock Text="♫"
+                               FontSize="32"
+                               Foreground="#A78BFA"
+                               VerticalAlignment="Center"
+                               Margin="0,0,14,0"/>
+
+                    <TextBlock Text="IROHA BUILDER"
+                               FontSize="27"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"/>
+
+                </StackPanel>
+
+                <Border Grid.Column="1"
+                        Background="#174D3A"
+                        CornerRadius="20"
+                        Padding="16,8">
+
+                    <TextBlock Text="● Project loaded"
+                               Foreground="#62D69B"
+                               FontWeight="SemiBold"/>
+
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="1"
+                    Background="#414654"
+                    Height="1"
+                    VerticalAlignment="Bottom"/>
+
+            <!-- PROJECT INFORMATION -->
+
+            <Grid Grid.Row="2"
+                  Margin="0,10,0,0">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Background="{StaticResource CardBrush}"
+                        CornerRadius="14"
+                        Padding="25"
+                        Margin="0,0,10,0">
+
+                    <StackPanel>
+                        <TextBlock Text="CV Samples"
+                                   FontSize="16"
+                                   Foreground="#B8BECD"/>
+
+                        <TextBlock Text="0 / 50"
+                                   FontSize="40"
+                                   FontWeight="Bold"
+                                   Margin="0,8"/>
+
+                        <TextBlock Text="Source recordings"
+                                   Foreground="#86E5B1"
+                                   FontSize="16"/>
+                    </StackPanel>
+
+                </Border>
+
+                <Border Grid.Column="1"
+                        Background="{StaticResource CardBrush}"
+                        CornerRadius="14"
+                        Padding="25"
+                        Margin="10,0,0,0">
+
+                    <StackPanel>
+                        <TextBlock Text="Voicebank"
+                                   FontSize="16"
+                                   Foreground="#B8BECD"/>
+
+                        <TextBlock Text="VCV"
+                                   FontSize="40"
+                                   FontWeight="Bold"
+                                   Margin="0,8"/>
+
+                        <TextBlock Text="Japanese"
+                                   Foreground="#B69AFF"
+                                   FontSize="16"/>
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+            <!-- WORKFLOW TITLE -->
+
+            <TextBlock Grid.Row="4"
+                       Text="Project workflow"
+                       FontSize="25"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+
+            <!-- WORKFLOW BUTTONS -->
+
+            <StackPanel Grid.Row="6">
+
+                <Button Style="{StaticResource WorkflowButton}"
+                        Click="ImportSamples_Click">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="65"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="30"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="01"
+                                   FontSize="32"
+                                   FontWeight="Bold"
+                                   Foreground="#A78BFA"
+                                   VerticalAlignment="Center"/>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Import CV Samples"
+                                       FontSize="23"
+                                       FontWeight="Bold"/>
+
+                            <TextBlock Text="Import and analyze audio"
+
+
+Foreground="#B8BECD"
+                                       FontSize="16"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="2"
+                                   Text="›"
+                                   FontSize="30"
+                                   Foreground="#A78BFA"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+
+                </Button>
+
+                <Button Style="{StaticResource WorkflowButton}"
+                        Click="PhonemeAnalysis_Click">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="65"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="30"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="02"
+                                   FontSize="32"
+                                   FontWeight="Bold"
+                                   Foreground="#A78BFA"
+                                   VerticalAlignment="Center"/>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Phoneme Analysis"
+                                       FontSize="23"
+                                       FontWeight="Bold"/>
+
+                            <TextBlock Text="Detect vowels and consonants"
+                                       Foreground="#B8BECD"
+                                       FontSize="16"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="2"
+                                   Text="›"
+                                   FontSize="30"
+                                   Foreground="#A78BFA"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+
+                </Button>
+
+                <Button Style="{StaticResource WorkflowButton}"
+                        Click="AIGeneration_Click">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="65"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="30"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="03"
+                                   FontSize="32"
+                                   FontWeight="Bold"
+                                   Foreground="#A78BFA"
+                                   VerticalAlignment="Center"/>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="AI Generation"
+                                       FontSize="23"
+                                       FontWeight="Bold"/>
+
+                            <TextBlock Text="Generate missing transitions"
+                                       Foreground="#B8BECD"
+                                       FontSize="16"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="2"
+                                   Text="›"
+                                   FontSize="30"
+                                   Foreground="#A78BFA"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+
+                </Button>
+
+                <Button Style="{StaticResource WorkflowButton}"
+                        Click="OTOEditor_Click">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="65"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="30"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text=
+
+
+"04"
+                                   FontSize="32"
+                                   FontWeight="Bold"
+                                   Foreground="#A78BFA"
+                                   VerticalAlignment="Center"/>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="OTO Editor"
+                                       FontSize="23"
+                                       FontWeight="Bold"/>
+
+                            <TextBlock Text="Review timing and aliases"
+                                       Foreground="#B8BECD"
+                                       FontSize="16"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="2"
+                                   Text="›"
+                                   FontSize="30"
+                                   Foreground="#A78BFA"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+
+                </Button>
+
+                <Button Style="{StaticResource WorkflowButton}"
+                        Click="ExportVoicebank_Click">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="65"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="30"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="05"
+                                   FontSize="32"
+                                   FontWeight="Bold"
+                                   Foreground="#A78BFA"
+                                   VerticalAlignment="Center"/>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Export Voicebank"
+                                       FontSize="23"
+                                       FontWeight="Bold"/>
+
+                            <TextBlock Text="Build UTAU-compatible bank"
+                                       Foreground="#B8BECD"
+                                       FontSize="16"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="2"
+                                   Text="›"
+                                   FontSize="30"
+                                   Foreground="#A78BFA"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+
+                </Button>
+
+            </StackPanel>
+
+        </Grid>
+    </ScrollViewer>
+
+</Window>

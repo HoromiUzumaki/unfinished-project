@@ -1,0 +1,240 @@
+﻿<Window x:Class="IrohaBuilder.Views.SampleImporterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="IROHA BUILDER - CV Sample Importer"
+        Height="720"
+        Width="1050"
+        MinHeight="600"
+        MinWidth="850"
+        WindowStartupLocation="CenterOwner"
+        Background="#171922"
+        Foreground="White">
+
+    <Window.Resources>
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#34394A"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,11"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="#222632"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="RowBackground" Value="#2D3341"/>
+            <Setter Property="AlternatingRowBackground" Value="#262B38"/>
+            <Setter Property="GridLinesVisibility" Value="None"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="RowHeight" Value="42"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#222632"/>
+            <Setter Property="Foreground" Value="#A78BFA"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="#414654"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="25">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="180"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+
+        <Grid Grid.Row="0" Margin="0,0,0,25">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="CV SAMPLE IMPORTER"
+                           FontSize="26"
+                           FontWeight="Bold"/>
+
+                <TextBlock Text="Import and manage voice recordings"
+                           FontSize="14"
+                           Foreground="#AAB0C0"
+                           Margin="0,7,0,0"/>
+            </StackPanel>
+
+            <Border Grid.Column="1"
+                    Background="#203D32"
+                    CornerRadius="15"
+                    Padding="13,7"
+                    VerticalAlignment="Center">
+
+                <TextBlock Text="● LIBRARY ACTIVE"
+                           Foreground="#63D69A"
+                           FontSize="11"
+                           FontWeight="Bold"/>
+
+            </Border>
+        </Grid>
+
+        <!-- TOOLBAR -->
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,15">
+
+            <Button Content="+ Add Samples"
+                    Background="#7655C9"
+                    Click="AddSamples_Click"/>
+
+            <Button Content="
+
+
+▶ Play"
+                    Click="Play_Click"/>
+
+            <Button Content="■ Stop"
+                    Click="Stop_Click"/>
+
+            <Button Content="Remove"
+                    Background="#713D4A"
+                    Click="Remove_Click"/>
+
+        </StackPanel>
+
+        <!-- SAMPLE TABLE -->
+
+        <Border Grid.Row="2"
+                Background="#222632"
+                CornerRadius="12"
+                Padding="12">
+
+            <DataGrid x:Name="SamplesGrid"
+                      SelectionChanged="SamplesGrid_SelectionChanged">
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn
+                        Header="Sample Name"
+                        Binding="{Binding Name}"
+                        Width="*"/>
+
+                    <DataGridTextColumn
+                        Header="Format"
+                        Binding="{Binding Format}"
+                        Width="120"/>
+
+                    <DataGridTextColumn
+                        Header="Duration"
+                        Binding="{Binding DurationText}"
+                        Width="130"/>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </Border>
+
+        <!-- WAVEFORM -->
+
+        <Border Grid.Row="3"
+                Background="#222632"
+                CornerRadius="12"
+                Padding="15"
+                Margin="0,15,0,0">
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0"
+                      Margin="0,0,0,10">
+
+                    <TextBlock Text="AUDIO WAVEFORM"
+                               Foreground="#A78BFA"
+                               FontWeight="Bold"
+                               FontSize="13"/>
+
+                    <TextBlock Text="NAUDIO ENGINE"
+                               HorizontalAlignment="Right"
+                               Foreground="#737C91"
+                               FontSize="10"/>
+
+                </Grid>
+
+                <Border Grid.Row="1"
+                        Background="#171922"
+                        CornerRadius="8"
+                        ClipToBounds="True">
+
+                    <Canvas x:Name="WaveformCanvas"
+                            SizeChanged="WaveformCanvas_SizeChanged"/>
+
+                </Border>
+
+            </Grid>
+
+        </Border>
+
+        <!-- STATUS -->
+
+        <TextBlock x:Name="StatusText"
+                   Grid.Row="4"
+                   Text="Ready"
+                   Foreground="#A78BFA"
+                   FontSize="13"
+                   Margin="0,15"/>
+
+        <!-- FOOTER -->
+
+        <Grid Grid.Row="5">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Center">
+
+                <TextBlock x:Name="SampleCountText"
+                           Text="Samples: 0"
+                           Foreground="#AAB0C0"/>
+
+                <TextBlock Text=" | Auto-save enabled"
+                           Foreground="#63D69A"
+                           Margin="8,0,0,0"/>
+
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="Close"
+                    Click="Close_Click"
+                    Margin="0"/>
+
+        </Grid>
+
+    </Grid>
+
+</Window>
